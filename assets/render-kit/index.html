@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;800&display=block" rel="stylesheet">
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+</head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+/* Starter kit: window.render(t) draws the frame at time t (seconds) with sub-frame motion blur.
+   Everything is a pure function of t. Replace the demo scenes with your own.
+   Grid: 120 BPM, one 8th note = 0.25 s. Put every start and end on that grid.
+   scene(ctx, t, TF): t = sample time (use for continuous motion), TF = frame-centre time (use for anything
+   that switches instantly: typed letters, caret blink, hard cuts), so motion blur never doubles them. */
+const W=1080,H=1920,EIGHTH=0.25,DUR=6;
+const C={bg:'#EAEAEA',ink:'#111111',accent:'#FE5900',dark:'#0B0B0B'};
+const cl=(x,a=0,b=1)=>x<a?a:x>b?b:x, pr=(t,a,b)=>cl((t-a)/(b-a)), lerp=(a,b,k)=>a+(b-a)*k;
+const E={outExpo:k=>k>=1?1:1-Math.pow(2,-10*k), inExpo:k=>k<=0?0:Math.pow(2,10*k-10),
+  ioExpo:k=>k<=0?0:k>=1?1:k<.5?Math.pow(2,20*k-10)/2:(2-Math.pow(2,-20*k+10))/2,
+  outCubic:k=>1-Math.pow(1-k,3), inCubic:k=>k*k*k, outBack:(k,s=1.9)=>1+(s+1)*Math.pow(k-1,3)+s*Math.pow(k-1,2), lin:k=>k};
+const tw=(t,a,b,e=E.outExpo)=>e(pr(t,a,b));
+const F=(s,w=800)=>`${w} ${s}px Poppins`;
+const cv=document.getElementById('c'),out=cv.getContext('2d');
+const buf=document.createElement('canvas');buf.width=W;buf.height=H;const X=buf.getContext('2d');
+
+/* Text that rises in per character with a stagger, and flicks up and out. */
+function riseText(ctx,s,x,y,size,t,tIn,tOut,col,stag=0.015){
+  ctx.font=F(size);ctx.textAlign='left';ctx.textBaseline='alphabetic';
+  let cx=x-ctx.measureText(s).width/2;
+  [...s].forEach((ch,i)=>{const w=ctx.measureText(ch).width;
+    const a=tw(t,tIn+i*stag,tIn+i*stag+0.35), o=tOut==null?0:tw(t,tOut+i*stag*0.5,tOut+i*stag*0.5+0.1,E.inExpo);
+    if(a>0&&o<1){ctx.save();ctx.globalAlpha=a*(1-o);ctx.fillStyle=col;ctx.fillText(ch,cx,y+(1-a)*size*0.6-o*size*0.5);ctx.restore()}
+    cx+=w});}
+
+/* The hero object's path: a list of moves on the grid. */
+const MOVES=[{x:540,y:960},{t0:0.5,t1:1.0,x:300,y:700},{t0:1.5,t1:2.0,x:780,y:700},{t0:2.5,t1:3.0,x:540,y:1100}];
+function hero(t){let x=MOVES[0].x,y=MOVES[0].y;for(let i=1;i<MOVES.length;i++){const m=MOVES[i];if(t<=m.t0)break;
+  if(t>=m.t1){x=m.x;y=m.y;continue}const k=E.ioExpo(pr(t,m.t0,m.t1));return {x:lerp(x,m.x,k),y:lerp(y,m.y,k)}}return {x,y}}
+
+function scene(ctx,T,TF=T){
+  const t=((T%DUR)+DUR)%DUR, tf=((TF%DUR)+DUR)%DUR;
+  ctx.fillStyle=C.bg;ctx.fillRect(0,0,W,H);
+  riseText(ctx,'Your hook here',540,520,96,t,0.25,2.4,C.ink);
+  // scene change at 3.0: the hero grows into a dark wipe
+  const p=hero(t);const r=t<3.0?36:lerp(36,2300,E.inCubic(pr(t,3.0,3.5)));
+  ctx.fillStyle=tf<3.0?C.accent:C.dark;ctx.beginPath();ctx.arc(p.x,p.y,r,0,7);ctx.fill();
+  if(tf>=3.0){const pop=E.outBack(pr(t,3.0,3.25));ctx.fillStyle=C.accent;ctx.beginPath();ctx.arc(p.x,p.y,36*pop,0,7);ctx.fill()}
+  if(tf>=3.5)riseText(ctx,'Scene two',540,1500,110,t,3.5,5.6,'#fff');
+}
+/* Sub-frame motion blur: average SUB samples across half a frame. */
+const SUB=+(new URLSearchParams(location.search).get('sub')||7),SHUT=0.5/30;
+window.render=t=>{if(SUB<=1){scene(out,t,t);return}
+  out.clearRect(0,0,W,H);for(let i=0;i<SUB;i++){X.setTransform(1,0,0,1,0,0);X.globalAlpha=1;scene(X,t+(i/(SUB-1)-0.5)*SHUT,t);out.globalAlpha=1/(i+1);out.drawImage(buf,0,0)}out.globalAlpha=1};
+window.ready=(async()=>{await document.fonts.load(F(100,800));await document.fonts.load(F(100,500));
+  if(!document.fonts.check(F(100,800)))console.log('FONT NOT LOADED: Poppins needs internet; using a fallback font');window.render(0)})();
+</script></body></html>
