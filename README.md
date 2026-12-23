@@ -2,7 +2,7 @@
 
 A free Claude skill. Give Claude any reel you love, and it breaks the video down frame by frame: the cuts, the captions, the motion, the camera moves and the sound. It writes up the patterns that make it work, then helps you rebuild that style with your own story.
 
-Works for motion-graphic reels and for talking-head reels.
+Works for motion graphics, talking-head videos and AI videos.
 
 ## Download
 
@@ -22,9 +22,13 @@ You also need `ffmpeg` and Python 3 with `numpy` on your computer. To render mot
 
 ## Use
 
-Download or screen-record the reel you love, then tell Claude:
+Tell Claude:
 
-> Reverse engineer this reel: ~/Downloads/reel.mp4. Then help me make my own version about [your topic].
+> Reverse engineer this reel: [link to the reel]. Then help me make my own version about [your story].
+
+If Claude can't open the link, save or screen-record the reel and give it the file.
+
+Want AI video in your version? Connect [Higgsfield](https://higgsfield.ai/mcp), [ImagineArt](https://www.imagine.art/mcp) or any video model you like. The skill tells you what each clip costs in credits and waits for your OK.
 
 ## What you get
 

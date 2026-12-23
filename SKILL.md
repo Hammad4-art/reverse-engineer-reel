@@ -91,7 +91,13 @@ Then ask about sound, because the beat and sound effects carry most of a reel's 
 - If they have a tool but it isn't connected, write ready-to-paste prompts for it (tempo, mood, length, structure, where the drop lands) and the list of effects to make or download.
 - If they have nothing, plan around free effects and in-app trending audio, and keep the cue sheet so they can line sounds up in their editor.
 
-Whatever they pick, the timing work is the same: music at the reference's tempo, cut so energy changes land on the visual moments, and a cue sheet for every effect.
+If their version needs generated footage (an AI avatar, b-roll they can't film, a scene), ask which video model they use: Higgsfield, ImagineArt or any other.
+
+- If it is connected to Claude in this session, offer to generate the clips directly. Say what each clip will cost in their credits and wait for their OK before spending any. Start with one short test clip, then make the rest once they like it.
+- If it isn't connected, write ready-to-paste prompts for each clip (shot, framing, movement, length, 9:16) and add the finished clips to the edit.
+- Only put a real person in a generated clip if it is the user themselves or someone who agreed to it.
+
+Whatever they pick for sound, the timing work is the same: music at the reference's tempo, cut so energy changes land on the visual moments, and a cue sheet for every effect.
 
 ## 6. Recreate
 
