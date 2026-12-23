@@ -10,7 +10,7 @@ Works for motion-graphic reels and for talking-head reels.
 
 ## Install
 
-**Claude app (claude.ai or desktop):** go to Settings → Capabilities → Skills and upload the file you downloaded. There is also a [.zip version](https://github.com/Hammad4-art/reverse-engineer-reel/releases/latest/download/reverse-engineer-reel.zip).
+**Claude app (claude.ai or desktop):** open Customize → Skills (called Plugins in newer versions) and upload the file you downloaded. [Claude's guide](https://support.claude.com/en/articles/12512180-use-skills-in-claude) shows each click. There is also a [.zip version](https://github.com/Hammad4-art/reverse-engineer-reel/releases/latest/download/reverse-engineer-reel.zip).
 
 **Claude Code:**
 
